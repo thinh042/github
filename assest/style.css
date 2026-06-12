@@ -1,0 +1,85 @@
+
+:root {
+    --primary-teal: #026451;    
+    --secondary-teal: #ffffff;   
+    --accent-orange: #f27242;    
+    --bg-light-teal: #ffffff;
+    --bg-light-orange: #fdf1ec;
+    --text-dark: #2d3748;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    background-color: #f8fafc;
+}
+
+/* Thang màu Tiện ích bổ trợ */
+.bg-teal { background-color: var(--primary-teal) !important; }
+.bg-teal-light { background-color: var(--bg-light-teal) !important; }
+.text-teal { color: var(--primary-teal) !important; }
+.text-white { color: #ffffff !important; }
+.btn-teal {
+    background-color: var(--primary-teal);
+    color: rgb(255, 255, 255);
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-teal:hover {
+    background-color: var(--secondary-teal);
+    color: rgb(255, 255, 255);
+    transform: translateY(-2px);
+}
+.btn-outline-teal {
+    border-color: var(--primary-teal);
+    color: var(--primary-teal);
+    transition: all 0.3s ease;
+}
+.btn-outline-teal:hover {
+    background-color: var(--primary-teal);
+    color: rgb(233, 233, 233);
+}
+
+.bg-orange { background-color: var(--accent-orange) !important; }
+.bg-orange-light { background-color: var(--bg-light-orange) !important; }
+.text-orange { color: var(--accent-orange) !important; }
+.btn-orange {
+    background-color: var(--accent-orange);
+    color: #ffffff !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-orange:hover {
+    background-color: #df5e2f;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* Kiểu dáng khối Hero Trang chủ Edubox */
+.hero-section {
+    background-color: #eeeeee;
+    padding: 80px 0;
+}
+
+/* Hiệu ứng mượt mà cho Card khóa học [cite: 120] */
+.course-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(2, 100, 81, 0.15) !important;
+}
+
+/* Giới hạn text dòng mô tả để card luôn bằng nhau */
+.text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+footer {
+    background-color: #1a202c;
+    color: #a0aec0;
+}

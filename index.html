@@ -3,116 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trang Chủ - Học Viện Công Nghệ Frontend</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Đại học Bình Dương
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="assest/style.css">
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="index.html"><i class="bi bi-code-slash me-2"></i>DevAcademy</a>
-            <button class="navbar-collapse-toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <a class="navbar-brand fw-bold text-teal fs-3" href="index.html">
+                <i class="bi bi-box-seam text-orange me-1"></i>BDU
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav ms-auto gap-2">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Trang Chủ</a></li>
-                    <li class="nav-item"><a class="nav-link" href="courses.html">Khóa Học</a></li>
-                    <li class="nav-item"><a class="nav-link" href="register.html">Đăng Ký</a></li>
-                    <li class="nav-item"><a class="nav-link" href="registrations.html">Danh Sách Lớp</a></li>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-semibold">
+                    <li class="nav-item"><a class="nav-link text-teal" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Khóa học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Đăng ký ngay</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registrations.html">Học viên đã đăng ký</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <header class="hero-banner py-5 text-center shadow-sm">
-        <div class="container py-4">
-            <h1 class="display-4 fw-bold mb-3">Khóa Học Lập Trình Frontend Chuyên Nghiệp</h1>
-            <p class="lead mb-4 mx-auto style-desc" style="max-width: 700px;">Làm chủ HTML, CSS, JavaScript và Bootstrap. Tự tay thiết kế những giao diện website hiện đại chuẩn doanh nghiệp toàn cầu.</p>
-            <a href="courses.html" class="btn btn-warning btn-lg fw-bold px-4 shadow">Khám Phá Khóa Học <i class="bi bi-arrow-right ms-2"></i></a>
-        </div>
-    </header>
-
-    <main class="container my-5">
-        <section class="text-center mb-5">
-            <h2 class="fw-bold text-dark mb-3">Về Học Viện Của Chúng Tôi</h2>
-            <p class="text-muted mx-auto" style="max-width: 800px;">Được thành lập với sứ mệnh rút ngắn khoảng cách giữa nhà trường và doanh nghiệp, chúng tôi tập trung phát triển kỹ năng thực chiến thông qua các dự án thực tế trên nền tảng Web tĩnh công nghệ mới.</p>
-        </section>
-
-        <section class="row g-4 mb-5">
-            <div class="col-12 col-md-4">
-                <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white rounded-3">
-                    <div class="text-primary fs-1 mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
-                    <h4 class="fw-bold mb-2">Thực Chiến 100%</h4>
-                    <p class="text-secondary small mb-0">Học đi đôi với hành, thực hiện trực tiếp tối thiểu 5 dự án mini chạy thực tế ngay trong quá trình đào tạo.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-4">
-                <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white rounded-3">
-                    <div class="text-success fs-1 mb-3"><i class="bi bi-phone-fill"></i></div>
-                    <h4 class="fw-bold mb-2">Giao Diện Responsive</h4>
-                    <p class="text-secondary small mb-0">Đào tạo bài bản tư duy thiết kế tối ưu hóa hiển thị, co giãn giao diện tương thích hoàn hảo thiết bị di động.</p>
-                </div>
-            </div>
-            <div class="col-12 col-md-4">
-                <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white rounded-3">
-                    <div class="text-warning fs-1 mb-3"><i class="bi bi-headset"></i></div>
-                    <h4 class="fw-bold mb-2">Trợ Giảng 24/7</h4>
-                    <p class="text-secondary small mb-0">Đội ngũ Mentor chuyên nghiệp luôn trực tuyến sẵn sàng kiểm tra lỗi mã nguồn và hỗ trợ giải đáp bài tập liên tục.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="mb-4">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h3 class="fw-bold text-dark m-0">Khóa Học Tiêu Biểu</h3>
-                <a href="courses.html" class="btn btn-outline-primary fw-medium">Xem tất cả</a>
-            </div>
-            <div class="row g-4 shadow-sm p-3 bg-white rounded-3">
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 border border-light shadow-sm">
-                        <img src="https://images.unsplash.com/photo-1621839673705-6617adf9e890?w=600" class="card-img-top" alt="HTML" style="height: 200px; object-fit: cover;">
-                        <div class="card-body">
-                            <span class="badge bg-primary mb-2">Frontend</span>
-                            <h5 class="fw-bold text-dark">HTML5 & CSS3 Căn Bản</h5>
-                            <p class="text-muted small">Làm quen với cấu trúc giao diện Web và các thuộc tính CSS cơ bản.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 border border-light shadow-sm">
-                        <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=600" class="card-img-top" alt="JS" style="height: 200px; object-fit: cover;">
-                        <div class="card-body">
-                            <span class="badge bg-primary mb-2">Frontend</span>
-                            <h5 class="fw-bold text-dark">JavaScript DOM & Web APIs</h5>
-                            <p class="text-muted small">Học cách tương tác, xử lý sự kiện và thay đổi giao diện động.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6 col-lg-4 d-md-none d-lg-block">
-                    <div class="card h-100 border border-light shadow-sm">
-                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600" class="card-img-top" alt="Bootstrap" style="height: 200px; object-fit: cover;">
-                        <div class="card-body">
-                            <span class="badge bg-success mb-2">UI-UX</span>
-                            <h5 class="fw-bold text-dark">Bootstrap 5 Responsive UI</h5>
-                            <p class="text-muted small">Xây dựng giao diện co giãn mượt mà trên mọi thiết bị cực nhanh.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-dark text-light py-4 mt-5 border-top border-secondary text-center">
+    <section class="hero-section">
         <div class="container">
-            <p class="mb-1 fw-bold">HỌC VIỆN CÔNG NGHỆ DEVACADEMY</p>
-            <p class="small text-secondary mb-2">Sinh viên thực hiện: Nguyễn Văn A | MSSV: 49012345 | Lớp: Lập trình Web Chiều Thứ 6 [cite: 301-313]</p>
-            <div class="text-muted extra-small" style="font-size: 0.8rem;">© 2026 Bản quyền thuộc về Phân hiệu Đại học Bình Dương tại Cà Mau[cite: 1].</div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <span class="badge bg-orange-light text-orange px-3 py-2 rounded-pill fw-bold mb-3"> Học Không Giới Hạn</span>
+                    <h1 class="display-4 fw-bold text-dark mb-3">Phát Triển Kỹ Năng Tại <span class="text-teal">Nền Tảng Tốt Nhất</span></h1>
+                    <p class="lead text-muted mb-4">Tìm kiếm các khóa học Frontend chuẩn thực tế, giúp bạn xây dựng tư duy lập trình vững chắc và sở hữu giao diện thích ứng thông minh.</p>
+                    <div class="d-flex gap-3">
+                        <a href="courses.html" class="btn btn-teal px-4 py-2 fw-semibold">Khám phá ngay</a>
+                        <a href="register.html" class="btn btn-orange px-4 py-2 fw-semibold">Đăng ký học</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80" class="img-fluid rounded-4 shadow" alt="Edubox Banner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5 py-4">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Lý Do Bạn Nên Chọn BDU?</h2>
+            <p class="text-muted">Cung cấp giải pháp học tập tối ưu, dễ dàng làm chủ công nghệ</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-3 shadow-sm h-100">
+                    <i class="bi bi-laptop text-teal display-4 mb-3"></i>
+                    <h5 class="fw-bold">Học Liệu Thực Chiến</h5>
+                    <p class="text-muted mb-0">Học thông qua các dự án thực tế, làm được bài tập ngay trên lớp giảng dạy.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-3 shadow-sm h-100">
+                    <i class="bi bi-shield-check text-orange display-4 mb-3"></i>
+                    <h5 class="fw-bold">Giảng Viên Tận Tâm</h5>
+                    <p class="text-muted mb-0">Đội ngũ giảng viên, thạc sĩ có nhiều năm kinh nghiệm thực tế hướng dẫn trực tiếp.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 bg-white rounded-3 shadow-sm h-100">
+                    <i class="bi bi-award text-teal display-4 mb-3"></i>
+                    <h5 class="fw-bold">Cấp Chứng Nhận Uy Tín</h5>
+                    <p class="text-muted mb-0">Nhận chứng chỉ hoàn thành khóa học xuất sắc nâng cao năng lực sơ yếu lý lịch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-dark mb-0">Khóa Học Nổi Bật</h2>
+                <a href="courses.html" class="text-teal fw-semibold link-offset-2">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row" id="course-list">
+                </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="courseDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-teal text-white border-0">
+                    <h5 class="modal-title fw-bold" id="modal-course-title">Tên khóa học</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <img id="modal-course-img" src="" class="img-fluid rounded-3 mb-3 w-100" style="max-height: 350px; object-fit: cover;" alt="Course Cover">
+                    <div class="d-flex gap-2 mb-3">
+                        <span id="modal-course-category" class="badge bg-teal-light text-teal"></span>
+                        <span id="modal-course-level" class="badge bg-orange-light text-orange"></span>
+                    </div>
+                    <p class="text-muted small"><i class="bi bi-calendar-check me-1"></i>Ngày tổ chức: <span id="modal-course-date"></span></p>
+                    <h6 class="fw-bold text-dark">Chi tiết nội dung học tập:</h6>
+                    <p id="modal-course-detail" class="text-muted" style="line-height: 1.7;"></p>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Đóng</button>
+                    <a id="modal-reg-btn" href="" class="btn btn-orange btn-sm text-white fw-bold px-4">Đăng ký tham gia luôn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <h5 class="fw-bold text-white mb-2"><i class="bi bi-box-seam text-orange me-1"></i>Edubox Project</h5>
+            <p class="mb-1 small">Sinh viên thực hiện bài thi giữa kỳ môn Lập trình Web Frontend [cite: 3]</p>
+            <p class="mb-0 text-muted small">&copy; 2026 Phân hiệu Đại học Bình Dương tại Cà Mau[cite: 1]. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
