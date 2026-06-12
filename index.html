@@ -1,298 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini Cart</title>
+    <title>Trang Chủ - Học Viện Công Nghệ Frontend</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        margin: 0;
-        padding: 40px 20px;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        gap: 30px;
-    }
-
-    .container {
-        display: flex;
-        max-width: 1000px;
-        width: 100%;
-        gap: 30px;
-    }
-
-    .products-section, .cart-section {
-        background-color: #ffffff;
-        padding: 25px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    }
-
-    .products-section {
-        flex: 1.5;
-    }
-
-    .cart-section {
-        flex: 1;
-        position: sticky;
-        top: 40px;
-    }
-
-    h2 {
-        color: #333333;
-        margin-top: 0;
-        margin-bottom: 20px;
-        padding-bottom: 10px;
-        border-bottom: 2px solid #f4f6f9;
-    }
-
-    .product-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .product-card {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 15px;
-        background-color: #f8f9fa;
-        border: 1px solid #e9ecef;
-        border-radius: 8px;
-    }
-
-    .prod-details {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .prod-name {
-        font-size: 16px;
-        font-weight: bold;
-        color: #333333;
-    }
-
-    .prod-price {
-        font-size: 14px;
-        color: #007bff;
-        font-weight: 600;
-    }
-
-    .btn-add-to-cart {
-        background-color: #007bff;
-        color: white;
-        border: none;
-        padding: 8px 16px;
-        border-radius: 6px;
-        font-size: 13px;
-        font-weight: bold;
-        cursor: pointer;
-        transition: background-color 0.2s;
-    }
-
-    .btn-add-to-cart:hover {
-        background-color: #0056b3;
-    }
-
-    .cart-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .cart-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 0;
-        border-bottom: 1px dashed #e9ecef;
-    }
-
-    .cart-item-info {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-    }
-
-    .cart-item-name {
-        font-size: 14px;
-        font-weight: 600;
-        color: #333333;
-    }
-
-    .cart-item-qty {
-        font-size: 12px;
-        color: #6c757d;
-    }
-
-    .cart-item-subtotal {
-        font-size: 14px;
-        font-weight: bold;
-        color: #333333;
-    }
-
-    .cart-empty {
-        text-align: center;
-        color: #888888;
-        font-style: italic;
-        padding: 30px 0;
-    }
-
-    .cart-summary {
-        margin-top: 20px;
-        padding-top: 15px;
-        border-top: 2px solid #f4f6f9;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .total-title {
-        font-size: 16px;
-        font-weight: bold;
-        color: #333333;
-    }
-
-    .total-amount {
-        font-size: 20px;
-        font-weight: bold;
-        color: #28a745;
-    }
-
-    @media (max-width: 768px) {
-        .container {
-            flex-direction: column;
-        }
-        .cart-section {
-            position: static;
-        }
-    }
-</style>
 <body>
 
-    <div class="container">
-        <div class="products-section">
-            <h2>Danh Sách Sản Phẩm</h2>
-            <div class="product-grid"></div>
-        </div>
-
-        <div class="cart-section">
-            <h2>Giỏ Hàng</h2>
-            <ul class="cart-list"></ul>
-            <div class="cart-summary">
-                <span class="total-title">Tổng tiền:</span>
-                <span class="total-amount">0đ</span>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html"><i class="bi bi-code-slash me-2"></i>DevAcademy</a>
+            <button class="navbar-collapse-toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Trang Chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Khóa Học</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">Đăng Ký</a></li>
+                    <li class="nav-item"><a class="nav-link" href="registrations.html">Danh Sách Lớp</a></li>
+                </ul>
             </div>
         </div>
-    </div>
+    </nav>
 
-    <script>
-        const productGrid = document.querySelector('.product-grid');
-        const cartList = document.querySelector('.cart-list');
-        const totalAmountDisplay = document.querySelector('.total-amount');
+    <header class="hero-banner py-5 text-center shadow-sm">
+        <div class="container py-4">
+            <h1 class="display-4 fw-bold mb-3">Khóa Học Lập Trình Frontend Chuyên Nghiệp</h1>
+            <p class="lead mb-4 mx-auto style-desc" style="max-width: 700px;">Làm chủ HTML, CSS, JavaScript và Bootstrap. Tự tay thiết kế những giao diện website hiện đại chuẩn doanh nghiệp toàn cầu.</p>
+            <a href="courses.html" class="btn btn-warning btn-lg fw-bold px-4 shadow">Khám Phá Khóa Học <i class="bi bi-arrow-right ms-2"></i></a>
+        </div>
+    </header>
 
-        const sampleProducts = [
-            { id: 101, name: 'iPhone 15 Pro', price: 29000000 },
-            { id: 102, name: 'iPad Air M2', price: 17000000 },
-            { id: 103, name: 'AirPods 4', price: 4500000 },
-            { id: 104, name: 'Apple Watch Series 10', price: 11000000 }
-        ];
+    <main class="container my-5">
+        <section class="text-center mb-5">
+            <h2 class="fw-bold text-dark mb-3">Về Học Viện Của Chúng Tôi</h2>
+            <p class="text-muted mx-auto" style="max-width: 800px;">Được thành lập với sứ mệnh rút ngắn khoảng cách giữa nhà trường và doanh nghiệp, chúng tôi tập trung phát triển kỹ năng thực chiến thông qua các dự án thực tế trên nền tảng Web tĩnh công nghệ mới.</p>
+        </section>
 
-        let cart = JSON.parse(localStorage.getItem('mini_cart_data')) || [];
+        <section class="row g-4 mb-5">
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white rounded-3">
+                    <div class="text-primary fs-1 mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <h4 class="fw-bold mb-2">Thực Chiến 100%</h4>
+                    <p class="text-secondary small mb-0">Học đi đôi với hành, thực hiện trực tiếp tối thiểu 5 dự án mini chạy thực tế ngay trong quá trình đào tạo.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white rounded-3">
+                    <div class="text-success fs-1 mb-3"><i class="bi bi-phone-fill"></i></div>
+                    <h4 class="fw-bold mb-2">Giao Diện Responsive</h4>
+                    <p class="text-secondary small mb-0">Đào tạo bài bản tư duy thiết kế tối ưu hóa hiển thị, co giãn giao diện tương thích hoàn hảo thiết bị di động.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card h-100 p-4 border-0 shadow-sm text-center bg-white rounded-3">
+                    <div class="text-warning fs-1 mb-3"><i class="bi bi-headset"></i></div>
+                    <h4 class="fw-bold mb-2">Trợ Giảng 24/7</h4>
+                    <p class="text-secondary small mb-0">Đội ngũ Mentor chuyên nghiệp luôn trực tuyến sẵn sàng kiểm tra lỗi mã nguồn và hỗ trợ giải đáp bài tập liên tục.</p>
+                </div>
+            </div>
+        </section>
 
-        function formatCurrency(amount) {
-            return amount.toLocaleString('vi-VN') + 'đ';
-        }
-
-        function renderProducts() {
-            let html = '';
-            for (let i = 0; i < sampleProducts.length; i++) {
-                html += `
-                    <div class="product-card">
-                        <div class="prod-details">
-                            <span class="prod-name">${sampleProducts[i].name}</span>
-                            <span class="prod-price">${formatCurrency(sampleProducts[i].price)}</span>
+        <section class="mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold text-dark m-0">Khóa Học Tiêu Biểu</h3>
+                <a href="courses.html" class="btn btn-outline-primary fw-medium">Xem tất cả</a>
+            </div>
+            <div class="row g-4 shadow-sm p-3 bg-white rounded-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border border-light shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1621839673705-6617adf9e890?w=600" class="card-img-top" alt="HTML" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Frontend</span>
+                            <h5 class="fw-bold text-dark">HTML5 & CSS3 Căn Bản</h5>
+                            <p class="text-muted small">Làm quen với cấu trúc giao diện Web và các thuộc tính CSS cơ bản.</p>
                         </div>
-                        <button class="btn-add-to-cart" data-id="${sampleProducts[i].id}">Add to cart</button>
                     </div>
-                `;
-            }
-            productGrid.innerHTML = html;
-        }
-
-        function renderCart() {
-            if (cart.length === 0) {
-                cartList.innerHTML = '<li class="cart-empty">Giỏ hàng trống</li>';
-                totalAmountDisplay.textContent = formatCurrency(0);
-                return;
-            }
-
-            let html = '';
-            for (let i = 0; i < cart.length; i++) {
-                const subtotal = cart[i].price * cart[i].quantity;
-                html += `
-                    <li class="cart-item">
-                        <div class="cart-item-info">
-                            <span class="cart-item-name">${cart[i].name}</span>
-                            <span class="cart-item-qty">Số lượng: ${cart[i].quantity}</span>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border border-light shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?w=600" class="card-img-top" alt="JS" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">Frontend</span>
+                            <h5 class="fw-bold text-dark">JavaScript DOM & Web APIs</h5>
+                            <p class="text-muted small">Học cách tương tác, xử lý sự kiện và thay đổi giao diện động.</p>
                         </div>
-                        <span class="cart-item-subtotal">${formatCurrency(subtotal)}</span>
-                    </li>
-                `;
-            }
-            cartList.innerHTML = html;
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 d-md-none d-lg-block">
+                    <div class="card h-100 border border-light shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600" class="card-img-top" alt="Bootstrap" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2">UI-UX</span>
+                            <h5 class="fw-bold text-dark">Bootstrap 5 Responsive UI</h5>
+                            <p class="text-muted small">Xây dựng giao diện co giãn mượt mà trên mọi thiết bị cực nhanh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-            const totalCost = cart.reduce(function(accumulator, currentItem) {
-                return accumulator + (currentItem.price * currentItem.quantity);
-            }, 0);
+    <footer class="bg-dark text-light py-4 mt-5 border-top border-secondary text-center">
+        <div class="container">
+            <p class="mb-1 fw-bold">HỌC VIỆN CÔNG NGHỆ DEVACADEMY</p>
+            <p class="small text-secondary mb-2">Sinh viên thực hiện: Nguyễn Văn A | MSSV: 49012345 | Lớp: Lập trình Web Chiều Thứ 6 [cite: 301-313]</p>
+            <div class="text-muted extra-small" style="font-size: 0.8rem;">© 2026 Bản quyền thuộc về Phân hiệu Đại học Bình Dương tại Cà Mau[cite: 1].</div>
+        </div>
+    </footer>
 
-            totalAmountDisplay.textContent = formatCurrency(totalCost);
-        }
-
-        function saveToStorage() {
-            localStorage.setItem('mini_cart_data', JSON.stringify(cart));
-        }
-
-        productGrid.addEventListener('click', function(event) {
-            if (event.target.classList.contains('btn-add-to-cart')) {
-                const productId = parseInt(event.target.getAttribute('data-id'));
-                const productSelected = sampleProducts.find(function(p) {
-                    return p.id === productId;
-                });
-
-                const existingItem = cart.find(function(item) {
-                    return item.id === productId;
-                });
-
-                if (existingItem) {
-                    existingItem.quantity += 1;
-                } else {
-                    cart.push({
-                        id: productSelected.id,
-                        name: productSelected.name,
-                        price: productSelected.price,
-                        quantity: 1
-                    });
-                }
-
-                saveToStorage();
-                renderCart();
-            }
-        });
-
-        renderProducts();
-        renderCart();
-    </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
