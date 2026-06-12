@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Cart</title>
+</head>
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .container {
+        display: flex;
+        max-width: 1000px;
+        width: 100%;
+        gap: 30px;
+    }
+
+    .products-section, .cart-section {
+        background-color: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .products-section {
+        flex: 1.5;
+    }
+
+    .cart-section {
+        flex: 1;
+        position: sticky;
+        top: 40px;
+    }
+
+    h2 {
+        color: #333333;
+        margin-top: 0;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f4f6f9;
+    }
+
+    .product-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .product-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+    }
+
+    .prod-details {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .prod-name {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333333;
+    }
+
+    .prod-price {
+        font-size: 14px;
+        color: #007bff;
+        font-weight: 600;
+    }
+
+    .btn-add-to-cart {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .btn-add-to-cart:hover {
+        background-color: #0056b3;
+    }
+
+    .cart-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px dashed #e9ecef;
+    }
+
+    .cart-item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .cart-item-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333333;
+    }
+
+    .cart-item-qty {
+        font-size: 12px;
+        color: #6c757d;
+    }
+
+    .cart-item-subtotal {
+        font-size: 14px;
+        font-weight: bold;
+        color: #333333;
+    }
+
+    .cart-empty {
+        text-align: center;
+        color: #888888;
+        font-style: italic;
+        padding: 30px 0;
+    }
+
+    .cart-summary {
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 2px solid #f4f6f9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .total-title {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333333;
+    }
+
+    .total-amount {
+        font-size: 20px;
+        font-weight: bold;
+        color: #28a745;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+        }
+        .cart-section {
+            position: static;
+        }
+    }
+</style>
+<body>
+
+    <div class="container">
+        <div class="products-section">
+            <h2>Danh Sách Sản Phẩm</h2>
+            <div class="product-grid"></div>
+        </div>
+
+        <div class="cart-section">
+            <h2>Giỏ Hàng</h2>
+            <ul class="cart-list"></ul>
+            <div class="cart-summary">
+                <span class="total-title">Tổng tiền:</span>
+                <span class="total-amount">0đ</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const productGrid = document.querySelector('.product-grid');
+        const cartList = document.querySelector('.cart-list');
+        const totalAmountDisplay = document.querySelector('.total-amount');
+
+        const sampleProducts = [
+            { id: 101, name: 'iPhone 15 Pro', price: 29000000 },
+            { id: 102, name: 'iPad Air M2', price: 17000000 },
+            { id: 103, name: 'AirPods 4', price: 4500000 },
+            { id: 104, name: 'Apple Watch Series 10', price: 11000000 }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('mini_cart_data')) || [];
+
+        function formatCurrency(amount) {
+            return amount.toLocaleString('vi-VN') + 'đ';
+        }
+
+        function renderProducts() {
+            let html = '';
+            for (let i = 0; i < sampleProducts.length; i++) {
+                html += `
+                    <div class="product-card">
+                        <div class="prod-details">
+                            <span class="prod-name">${sampleProducts[i].name}</span>
+                            <span class="prod-price">${formatCurrency(sampleProducts[i].price)}</span>
+                        </div>
+                        <button class="btn-add-to-cart" data-id="${sampleProducts[i].id}">Add to cart</button>
+                    </div>
+                `;
+            }
+            productGrid.innerHTML = html;
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                cartList.innerHTML = '<li class="cart-empty">Giỏ hàng trống</li>';
+                totalAmountDisplay.textContent = formatCurrency(0);
+                return;
+            }
+
+            let html = '';
+            for (let i = 0; i < cart.length; i++) {
+                const subtotal = cart[i].price * cart[i].quantity;
+                html += `
+                    <li class="cart-item">
+                        <div class="cart-item-info">
+                            <span class="cart-item-name">${cart[i].name}</span>
+                            <span class="cart-item-qty">Số lượng: ${cart[i].quantity}</span>
+                        </div>
+                        <span class="cart-item-subtotal">${formatCurrency(subtotal)}</span>
+                    </li>
+                `;
+            }
+            cartList.innerHTML = html;
+
+            const totalCost = cart.reduce(function(accumulator, currentItem) {
+                return accumulator + (currentItem.price * currentItem.quantity);
+            }, 0);
+
+            totalAmountDisplay.textContent = formatCurrency(totalCost);
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('mini_cart_data', JSON.stringify(cart));
+        }
+
+        productGrid.addEventListener('click', function(event) {
+            if (event.target.classList.contains('btn-add-to-cart')) {
+                const productId = parseInt(event.target.getAttribute('data-id'));
+                const productSelected = sampleProducts.find(function(p) {
+                    return p.id === productId;
+                });
+
+                const existingItem = cart.find(function(item) {
+                    return item.id === productId;
+                });
+
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: productSelected.id,
+                        name: productSelected.name,
+                        price: productSelected.price,
+                        quantity: 1
+                    });
+                }
+
+                saveToStorage();
+                renderCart();
+            }
+        });
+
+        renderProducts();
+        renderCart();
+    </script>
+
+</body>
+</html>
