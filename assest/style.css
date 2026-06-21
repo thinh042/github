@@ -14,7 +14,7 @@ body {
     background-color: #f8fafc;
 }
 
-/* Thang màu Tiện ích bổ trợ */
+
 .bg-teal { background-color: var(--primary-teal) !important; }
 .bg-teal-light { background-color: var(--bg-light-teal) !important; }
 .text-teal { color: var(--primary-teal) !important; }
@@ -26,7 +26,7 @@ body {
     transition: all 0.3s ease;
 }
 .btn-teal:hover {
-    background-color: var(--secondary-teal);
+    background-color: #014233;
     color: rgb(255, 255, 255);
     transform: translateY(-2px);
 }
@@ -55,13 +55,13 @@ body {
     transform: translateY(-2px);
 }
 
-/* Kiểu dáng khối Hero Trang chủ Edubox */
+
 .hero-section {
     background-color: #eeeeee;
     padding: 80px 0;
 }
 
-/* Hiệu ứng mượt mà cho Card khóa học [cite: 120] */
+
 .course-card {
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     overflow: hidden;
@@ -71,7 +71,7 @@ body {
     box-shadow: 0 10px 20px rgba(2, 100, 81, 0.15) !important;
 }
 
-/* Giới hạn text dòng mô tả để card luôn bằng nhau */
+
 .text-truncate-2 {
     display: -webkit-box;
     -webkit-line-clamp: 2;

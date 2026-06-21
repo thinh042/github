@@ -92,7 +92,10 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        courseList.innerHTML = filtered.map(course => `
+        const isHomePage = !searchInput && !categorySelect && !levelSelect;
+        const displayedCourses = isHomePage ? filtered.slice(0, 6) : filtered;
+
+        courseList.innerHTML = displayedCourses.map(course => `
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="card course-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
                     <img src="${course.image}" class="card-img-top" alt="${course.title}" style="height: 200px; object-fit: cover;">
